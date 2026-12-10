@@ -1,0 +1,15 @@
+# Free local Splunk for this project. Run:  SPLUNK_PASSWORD='ChangeMe-123' docker compose up -d
+# Then open http://localhost:8000  (user: admin)
+services:
+  splunk:
+    image: splunk/splunk:latest
+    container_name: security-log-monitoring
+    ports:
+      - "8000:8000"
+    environment:
+      SPLUNK_GENERAL_TERMS: "--accept-sgt-current-at-splunk-com"
+      SPLUNK_START_ARGS: "--accept-license"
+      SPLUNK_PASSWORD: "${SPLUNK_PASSWORD:?set SPLUNK_PASSWORD}"
+    volumes:
+      - ./splunk_app/security_monitor:/opt/splunk/etc/apps/security_monitor
+      - ./data:/data:ro
