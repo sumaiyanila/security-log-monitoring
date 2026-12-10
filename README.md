@@ -5,8 +5,9 @@ Detecting and investigating SSH authentication attacks with Splunk.
 This project ingests SSH authentication logs into Splunk, extracts the fields needed for analysis, and provides a dashboard and a set of detection searches for **brute force attacks, password spraying and possible account compromise**. It includes an incident-style investigation report and mappings to the MITRE ATT&CK framework.
 
 ![Dashboard](docs/dashboard.png)
+![Dashboard](docs/dashboard2.png)
 
-A static copy of the dashboard is available in [`docs/dashboard.html`](docs/dashboard.html) and can be opened in any browser without Splunk.
+
 
 ## Overview
 
