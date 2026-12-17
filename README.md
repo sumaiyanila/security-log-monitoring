@@ -64,31 +64,6 @@ security-log-monitoring/
 └── docker-compose.yml             Local Splunk environment
 ```
 
-## Getting started
-
-### Option 1: Docker
-
-```bash
-git clone https://github.com/sumaiyanila/security-log-monitoring.git
-cd security-log-monitoring
-SPLUNK_PASSWORD='ChangeMe-123' docker compose up -d
-```
-
-Once Splunk has started (about two minutes), load the sample data:
-
-```bash
-docker exec -u splunk security-log-monitoring /opt/splunk/bin/splunk add oneshot /data/auth.log \
-  -index security -sourcetype ssh:auth -auth admin:ChangeMe-123
-```
-
-Open <http://localhost:8000>, sign in as `admin`, and go to **Apps → Security Monitor**. Set the time range to **All time**.
-
-### Option 2: Existing Splunk installation
-
-1. Copy `splunk_app/security_monitor` to `$SPLUNK_HOME/etc/apps/` and restart Splunk.
-2. Go to **Settings → Add Data → Upload**, choose `data/auth.log`, and set the sourcetype to `ssh:auth` and the index to `security`.
-3. Open the **Security Monitor** app.
-
 ### Using your own logs
 
 Configure a monitor input for `/var/log/auth.log` (Debian/Ubuntu) or `/var/log/secure` (RHEL). The sample data uses ISO 8601 timestamps; for standard syslog timestamps, adjust `TIME_FORMAT` and the `EXTRACT-` expressions in `props.conf`.
